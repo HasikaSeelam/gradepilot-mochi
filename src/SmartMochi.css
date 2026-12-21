@@ -1,0 +1,286 @@
+
+/* MOCHI — MINIMAL CHAT */
+
+.mochi-chat-page {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 18px 0;
+  animation: chatAppear .4s ease;
+}
+
+.mochi-chat-window {
+  display: flex;
+  flex-direction: column;
+  height: min(780px, calc(100dvh - 150px));
+  min-height: 480px;
+  background: #fff;
+  border-radius: 24px;
+  border: 1px solid #eee7f5;
+  box-shadow: 0 10px 35px rgba(75, 50, 120, .06);
+  overflow: hidden;
+}
+
+/* HEADER */
+
+.mochi-chat-top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 17px 24px;
+  border-bottom: 1px solid #f0ebf5;
+  background: #fff;
+}
+
+.mochi-chat-avatar {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: #fff1bf;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+}
+
+.mochi-chat-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mochi-chat-identity strong {
+  color: #39304d;
+  font-size: 16px;
+}
+
+.mochi-chat-identity span {
+  color: #9b90aa;
+  font-size: 11px;
+}
+
+.mochi-chat-status {
+  margin-left: auto;
+  color: #70c7a6;
+  font-size: 15px;
+}
+
+/* MESSAGES AREA */
+
+.mochi-chat-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  background: #fdfbff;
+  display: flex;
+  flex-direction: column;
+}
+
+.mochi-chat-welcome {
+  margin: auto;
+  padding: 30px 20px;
+  text-align: center;
+  animation: chatAppear .5s ease;
+}
+
+.mochi-welcome-duck {
+  font-size: 58px;
+  margin-bottom: 18px;
+  animation: duckFloat 3s ease-in-out infinite;
+}
+
+.mochi-chat-welcome h1 {
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 750;
+  letter-spacing: -.7px;
+  color: #4b3b69;
+  margin: 0 0 12px;
+}
+
+.mochi-chat-welcome p {
+  color: #9388a4;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* CHAT BUBBLES */
+
+.mochi-conversation {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.mochi-message {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  max-width: 85%;
+  animation: chatAppear .25s ease;
+}
+
+.mochi-message.user {
+  align-self: flex-end;
+}
+
+.mochi-message.assistant {
+  align-self: flex-start;
+}
+
+.mochi-message-icon {
+  font-size: 23px;
+  width: 34px;
+  flex-shrink: 0;
+}
+
+.mochi-message-text {
+  padding: 13px 17px;
+  border-radius: 19px;
+  font-size: 13px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.mochi-message.user .mochi-message-text {
+  background: #8464dc;
+  color: white;
+  border-bottom-right-radius: 5px;
+}
+
+.mochi-message.assistant .mochi-message-text {
+  background: #f0eafb;
+  color: #4a3b62;
+  border-bottom-left-radius: 5px;
+}
+
+/* INPUT */
+
+.mochi-chat-input-area {
+  padding: 16px 22px 13px;
+  background: #fff;
+  border-top: 1px solid #f0ebf5;
+}
+
+.mochi-chat-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #faf8fe;
+  border: 1px solid #e8dff1;
+  border-radius: 17px;
+  padding: 7px;
+}
+
+.mochi-chat-form:focus-within {
+  border-color: #ad92ec;
+  box-shadow: 0 0 0 3px #ad92ec22;
+}
+
+.mochi-chat-form input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  color: #3e3154;
+  font-size: 14px;
+  padding: 12px;
+}
+
+.mochi-chat-form input::placeholder {
+  color: #a29aaf;
+}
+
+.mochi-chat-form button {
+  width: 39px;
+  height: 39px;
+  border-radius: 12px;
+  background: #8061d8;
+  color: white;
+  border: none;
+  font-size: 23px;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: transform .2s, background .2s;
+}
+
+.mochi-chat-form button:hover:not(:disabled) {
+  background: #6745c5;
+  transform: translateY(-2px);
+}
+
+.mochi-chat-form button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.mochi-chat-input-area small {
+  display: block;
+  text-align: center;
+  color: #a49bab;
+  font-size: 10px;
+  margin-top: 10px;
+}
+
+/* ANIMATIONS */
+
+@keyframes chatAppear {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes duckFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .mochi-chat-page {
+    padding: 0;
+  }
+
+  .mochi-chat-window {
+    height: calc(100dvh - 110px);
+    min-height: 380px;
+    border-radius: 18px;
+  }
+
+  .mochi-chat-top {
+    padding: 13px 16px;
+  }
+
+  .mochi-conversation {
+    padding: 15px;
+  }
+
+  .mochi-message {
+    max-width: 95%;
+  }
+
+  .mochi-chat-input-area {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mochi-chat-page,
+  .mochi-chat-welcome,
+  .mochi-message,
+  .mochi-welcome-duck {
+    animation: none !important;
+  }
+}
