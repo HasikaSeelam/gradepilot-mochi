@@ -1,0 +1,486 @@
+
+.mochi-planner {
+  --planner-ink: #332849;
+  --planner-purple: #805bd7;
+  --planner-border: #e9e2f4;
+  margin: 36px 0;
+  color: var(--planner-ink);
+  animation: planner-appear 0.5s ease both;
+}
+
+.planner-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.planner-eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  color: #a18bc3;
+}
+
+.planner-heading h2 {
+  margin: 7px 0;
+  font-size: clamp(24px, 3vw, 32px);
+  letter-spacing: -1px;
+  color: var(--planner-ink);
+}
+
+.planner-heading h2 span {
+  color: #9e7bea;
+}
+
+.planner-heading p {
+  color: #837493;
+  font-size: 14px;
+  margin: 0;
+}
+
+.planner-add-button {
+  background: #815bd6;
+  color: white;
+  border: none;
+  border-radius: 13px;
+  padding: 13px 20px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 7px 20px #a78ae53b;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.planner-add-button:hover {
+  transform: translateY(-2px);
+  background: #704ac8;
+}
+
+.planner-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.planner-stat {
+  padding: 20px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.25s ease;
+}
+
+.planner-stat:hover {
+  transform: translateY(-4px);
+}
+
+.planner-stat.lavender {
+  background: #eee5ff;
+}
+
+.planner-stat.peach {
+  background: #fff0e8;
+}
+
+.planner-stat.mint {
+  background: #e5f7ef;
+}
+
+.planner-stat span {
+  font-size: 12px;
+  font-weight: 800;
+  color: #716283;
+}
+
+.planner-stat strong {
+  font-size: 34px;
+  line-height: 1.1;
+  color: #41325c;
+}
+
+.planner-stat small {
+  color: #80738d;
+}
+
+.planner-form {
+  background: white;
+  border: 1px solid var(--planner-border);
+  border-radius: 22px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 12px 35px #4b34700d;
+  animation: planner-appear 0.3s ease;
+}
+
+.planner-form-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.planner-form-heading h3 {
+  margin: 0 0 18px;
+  color: #332849;
+}
+
+.planner-close-button {
+  background: transparent;
+  border: none;
+  color: #80738d;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.planner-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+  min-width: 0;
+}
+
+.planner-field label {
+  font-weight: 700;
+  font-size: 13px;
+  color: #55466d;
+}
+
+.planner-field input,
+.planner-field select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #e5dcf1;
+  border-radius: 12px;
+  background: #fcfaff;
+  color: #332849;
+  font: inherit;
+}
+
+.planner-field input:focus,
+.planner-field select:focus {
+  outline: 2px solid #aa8ff2;
+  outline-offset: 1px;
+}
+
+.planner-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.planner-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.planner-cancel-button {
+  border: 1px solid #e7e0f0;
+  color: #766789;
+  background: white;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.planner-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.planner-filters button {
+  border: none;
+  border-radius: 30px;
+  background: #eee9f6;
+  color: #716283;
+  padding: 9px 17px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.planner-filters button:hover {
+  transform: translateY(-1px);
+}
+
+.planner-filters button.active {
+  background: #7755c6;
+  color: white;
+}
+
+.planner-empty {
+  background: white;
+  border: 1px dashed #d5c5ef;
+  border-radius: 22px;
+  padding: 35px 20px;
+  text-align: center;
+}
+
+.planner-empty-emoji {
+  font-size: 55px;
+  margin-bottom: 12px;
+  animation: planner-float 3s ease-in-out infinite;
+}
+
+.planner-empty h3 {
+  font-size: 21px;
+  color: #403257;
+  margin: 10px 0;
+}
+
+.planner-empty p {
+  color: #847692;
+  margin-bottom: 20px;
+}
+
+.planner-task-list {
+  display: grid;
+  gap: 12px;
+}
+
+.planner-task {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  background: white;
+  border: 1px solid var(--planner-border);
+  padding: 18px;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px #5844840a;
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation: planner-appear 0.35s ease both;
+}
+
+.planner-task:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px #58448416;
+}
+
+.planner-check {
+  flex-shrink: 0;
+  width: 27px;
+  height: 27px;
+  border: 2px solid #bbabe2;
+  border-radius: 9px;
+  background: #faf7ff;
+  cursor: pointer;
+  font-weight: 900;
+  font-size: 16px;
+  color: white;
+}
+
+.planner-check.checked {
+  background: #8ecfb2;
+  border-color: #8ecfb2;
+}
+
+.planner-task-content {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.planner-task-type {
+  color: #9c86b5;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.planner-task-content h3 {
+  margin: 5px 0 6px;
+  color: #382a53;
+  font-size: 16px;
+}
+
+.planner-task-content small {
+  color: #9183a2;
+  font-size: 12px;
+}
+
+.planner-task.is-complete .planner-task-content h3 {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+.planner-task-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.planner-countdown {
+  border-radius: 30px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.planner-countdown.normal {
+  background: #efe8ff;
+  color: #7855b8;
+}
+
+.planner-countdown.soon,
+.planner-countdown.urgent {
+  background: #fff0dd;
+  color: #b57830;
+}
+
+.planner-countdown.overdue {
+  background: #ffe5e7;
+  color: #b55267;
+}
+
+.planner-countdown.done {
+  background: #e0f6eb;
+  color: #42886b;
+}
+
+.planner-task-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.planner-task-actions button {
+  border: none;
+  background: transparent;
+  color: #8975af;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.planner-task-actions button:hover {
+  text-decoration: underline;
+}
+
+.planner-mochi-note {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px;
+  margin-top: 22px;
+  border-radius: 18px;
+  background: #f0eaff;
+}
+
+.planner-mochi-icon {
+  font-size: 35px;
+  animation: planner-float 3s ease-in-out infinite;
+}
+
+.planner-mochi-note p {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  color: #65547e;
+  font-size: 13px;
+}
+
+.planner-mochi-note strong {
+  color: #483362;
+}
+
+.planner-storage-note {
+  font-size: 11px;
+  color: #9689a5;
+  text-align: center;
+  margin-top: 16px;
+}
+
+.planner-overdue-notice {
+  background: #fff0ee;
+  color: #a95865;
+  border-radius: 12px;
+  padding: 12px 15px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+@keyframes planner-appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes planner-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@media (max-width: 700px) {
+  .planner-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .planner-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .planner-stat {
+    padding: 12px 9px;
+  }
+
+  .planner-stat strong {
+    font-size: 26px;
+  }
+
+  .planner-stat span {
+    font-size: 10px;
+  }
+
+  .planner-form-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .planner-task {
+    flex-wrap: wrap;
+  }
+
+  .planner-task-right {
+    flex-basis: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mochi-planner,
+  .planner-form,
+  .planner-task,
+  .planner-empty-emoji,
+  .planner-mochi-icon {
+    animation: none;
+  }
+
+  .planner-stat,
+  .planner-task,
+  .planner-add-button {
+    transition: none;
+  }
+}
