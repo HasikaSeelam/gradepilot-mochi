@@ -1,6 +1,9 @@
 
 import { useEffect, useState } from 'react'
 import SmartMochi from './SmartMochi'
+
+import AssignmentPlanner from "./AssignmentPlanner";
+
 import './App.css'
 
 const STORAGE = 'gradepilot-mochi-v1'
@@ -605,6 +608,7 @@ function App() {
         {page === 'dashboard' && (
           <>
             <section className="welcome-banner">
+
               <div className="banner-sparkle one">✦</div>
               <div className="banner-sparkle two">✳</div>
 
@@ -640,6 +644,7 @@ function App() {
                 <div className="mochi-speech">you got this! ♡</div>
               </div>
             </section>
+            <AssignmentPlanner />
 
             <div className="section-heading">
               <div>
