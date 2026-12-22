@@ -569,7 +569,11 @@ function App() {
 
           <div>
             <strong>Mochi says...</strong>
-            <span>You've got this! ♡</span>
+            <span>
+              {courses.length > 0
+              ? "Welcome back! Your study space is ready. 💜"
+              : "Hiii! Ready to start your academic journey? 🌷"}
+              </span>
           </div>
         </div>
       </aside>
@@ -606,8 +610,11 @@ function App() {
 
               <div className="banner-copy">
                 <span className="eyebrow">
-                  A LITTLE PROGRESS EVERY DAY ✨
-                </span>
+                  {courses.length > 0
+                  ? 'WELCOME BACK TO YOUR STUDY SPACE ✨' 
+                  : 'YOUR ACADEMIC JOURNEY STARTS HERE 🌷'}
+                  </span>
+
 
                 <h1>
                   Your grades,<br />
