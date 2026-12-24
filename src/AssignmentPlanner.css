@@ -484,3 +484,39 @@
     transition: none;
   }
 }
+
+
+.planner-heading-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.planner-export-button {
+  background: #fff;
+  color: #7755c6;
+  border: 1px solid #d9c9f4;
+  border-radius: 13px;
+  padding: 12px 18px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.planner-export-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #f5efff;
+}
+
+.planner-export-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+  .planner-heading-actions {
+    width: 100%;
+  }
+}

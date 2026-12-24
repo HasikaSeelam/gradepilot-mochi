@@ -181,6 +181,62 @@ function AssignmentPlanner() {
     setShowForm(true);
   }
 
+
+function exportAssignments() {
+  if (tasks.length === 0) {
+    window.alert("Add an assignment before exporting! 🐥");
+    return;
+  }
+
+  function csvCell(value) {
+    let text = String(value ?? "");
+
+    // Prevent CSV formulas from running in spreadsheet apps.
+    if (/^\s*[=+\-@]/.test(text)) {
+      text = "'" + text;
+    }
+
+    return `"${text.replace(/"/g, '""')}"`;
+  }
+
+  const headers = [
+    "Task",
+    "Course",
+    "Type",
+    "Due Date",
+    "Status",
+  ];
+
+  const rows = tasks.map((task) => [
+    task.title,
+    task.course || "",
+    task.type,
+    task.dueDate,
+    task.completed ? "Completed" : "To do",
+  ]);
+
+  const csv = [headers, ...rows]
+    .map((row) => row.map(csvCell).join(","))
+    .join("\r\n");
+
+  const blob = new Blob(["\uFEFF", csv], {
+    type: "text/csv;charset=utf-8;",
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "gradepilot-assignments.csv";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+
   function handleDelete(id) {
     if (!window.confirm("Delete this task from your planner?")) {
       return;
@@ -237,16 +293,29 @@ function AssignmentPlanner() {
           <p>Big dreams, little steps. Mochi's here to help!</p>
         </div>
 
-        <button
-          className="planner-add-button"
-          onClick={() => {
-            resetForm();
-            setShowForm(true);
-          }}
-          type="button"
-        >
-          + Add a task
-        </button>
+        
+<div className="planner-heading-actions">
+  <button
+    type="button"
+    className="planner-export-button"
+    onClick={exportAssignments}
+    disabled={tasks.length === 0}
+  >
+    ↓ Export CSV
+  </button>
+
+  <button
+    type="button"
+    className="planner-add-button"
+    onClick={() => {
+      resetForm();
+      setShowForm(true);
+    }}
+  >
+    + Add a task
+  </button>
+</div>
+
       </div>
 
       <div className="planner-stats">
